@@ -1,0 +1,28 @@
+/* Tab switching */
+.page { display: none; padding: 20px 24px; }
+.page.active { display: block; }
+.tab { padding: 10px 18px; font-size: 13px; font-weight: 500; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; color: #666; white-space: nowrap; transition: all .15s; border-radius: 8px 8px 0 0; }
+.tab:hover { color: #1a1a1a; background: #f1efe8; }
+.tab.active { color: #534AB7; border-bottom-color: #534AB7; background: #f5f5f0; }
+
+/* Tooltip */
+.tooltip { position: fixed; background: white; border: 1px solid #e0ddd5; border-radius: 8px; padding: 10px; font-size: 12px; max-width: 280px; z-index: 100; pointer-events: none; box-shadow: 0 4px 20px rgba(0,0,0,.15); display: none; }
+
+/* Gantt changeover pattern */
+.gbar.chg { background: repeating-linear-gradient(45deg,#E24B4A,#E24B4A 2px,transparent 2px,transparent 5px) !important; opacity: .4; }
+
+/* Weekend columns */
+.tl-d.we { background: rgba(0,0,0,.03); }
+
+/* Table row hover */
+tr:hover td { background: rgba(0,0,0,0.02); }
+
+/* Dark mode overrides */
+@media(prefers-color-scheme:dark) {
+  .tab { color: #aaa; }
+  .tab:hover { color: #e8e6df; background: #2c2c2a; }
+  .tab.active { color: #AFA9EC; border-bottom-color: #AFA9EC; background: #2c2c2a; }
+  .tooltip { background: #333; border-color: #444; color: #e8e6df; }
+  .tl-d.we { background: rgba(255,255,255,.03); }
+  tr:hover td { background: rgba(255,255,255,0.03); }
+}

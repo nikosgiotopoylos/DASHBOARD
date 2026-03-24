@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Papoutsanis Production Analytics</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'media',
+    theme: {
+      extend: {
+        colors: {
+          accent: '#534AB7',
+          'accent-light': '#AFA9EC',
+        }
+      }
+    }
+  }
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 text-sm font-sans">
+
+<div class="flex items-center gap-4 flex-wrap px-6 pt-5">
+  <h1 class="text-lg font-semibold tracking-tight whitespace-nowrap text-gray-900 dark:text-gray-100">Papoutsanis Production Analytics</h1>
+  <span class="text-xs text-gray-500" id="dataSubtitle">Μάρ – Ιούν 2026 · 11 γραμμές · 368 εντολές</span>
+  <button onclick="document.getElementById('jsonFileInput').click()" class="ml-auto flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors shrink-0">
+    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    Φόρτωση δεδομένων
+  </button>
+  <input type="file" id="jsonFileInput" accept=".json" style="display:none">
+</div>
+
+<div class="flex gap-0.5 px-6 pt-3 border-b-2 border-gray-200 dark:border-gray-700 overflow-x-auto" id="tabs">
+  <div class="tab active" data-tab="gantt">Gantt Timeline</div>
+  <div class="tab" data-tab="oee">OEE &amp; Capacity</div>
+  <div class="tab" data-tab="brands">Brands</div>
+  <div class="tab" data-tab="changeover">Changeovers</div>
+  <div class="tab" data-tab="materials">Materials</div>
+  <div class="tab" data-tab="live" style="color:#1D9E75;font-weight:600">⬤ Live</div>
+</div>
+
+<div class="page active" id="p-gantt"></div>
+<div class="page" id="p-oee"></div>
+<div class="page" id="p-brands"></div>
+<div class="page" id="p-changeover"></div>
+<div class="page" id="p-materials"></div>
+<div class="page" id="p-live"></div>
+<div class="tooltip" id="tt"></div>
+<script src="app.js"></script>
+</body>
+</html>
